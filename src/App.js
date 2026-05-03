@@ -1,23 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import StoryList from "./components/StoryList";
+import StoryViewer from "./components/StoryViewer";
+import storiesData from "./data/stories.json";
 
 function App() {
+  const [currentIndex, setCurrentIndex] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <StoryList stories={storiesData} onSelect={setCurrentIndex} />
+
+      {currentIndex !== null && (
+        <StoryViewer
+          stories={storiesData}
+          currentIndex={currentIndex}
+          setCurrentIndex={setCurrentIndex}
+          onClose={() => setCurrentIndex(null)}
+        />
+      )}
     </div>
   );
 }
